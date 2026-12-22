@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { textEntries, title, rich, key, dt } from '../blocks/hello-world/src/domain.ts';
+assert.deepEqual(textEntries(''), []);
+assert.deepEqual(title('INV-1').title, [{type:'text', text:{content:'INV-1'}}]);
+assert.deepEqual(rich('').richText, []);
+const input = '🧾'.repeat(2300); const chunks = textEntries(input);
+assert.equal(chunks.length, 3); assert.equal(chunks.map(c => c.text.content).join(''), input);
+assert.throws(() => textEntries(null as unknown as string), TypeError);
+assert.equal(key('AB-CD'), 'abcd'); assert.equal(dt('').date, null);
+console.log('Domain serialization tests passed');
